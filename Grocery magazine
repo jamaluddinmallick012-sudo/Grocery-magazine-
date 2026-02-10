@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Order Magazine | Howrah</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin:0; background:#f4f6f8; }
+    header { background:#1b5e20; color:#fff; padding:25px; text-align:center; }
+    .container { padding:20px; }
+    .magazine { background:#fff; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    h2 { color:#1b5e20; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:15px; }
+    .item { border:1px solid #ddd; border-radius:10px; padding:15px; }
+    .item label { font-weight:600; }
+    .qty { width:60px; margin-left:10px; }
+    .btn { background:#1b5e20; color:#fff; border:none; padding:15px; width:100%; font-size:16px; border-radius:8px; margin-top:20px; cursor:pointer; }
+    .btn:hover { background:#0d3d12; }
+    footer { text-align:center; padding:15px; color:#666; }
+  </style>
+</head>
+<body><header>
+  <h1>🛒 Weekly Grocery Order Magazine</h1>
+  <p>Tick ✔ your items · Enter quantity · Order via WhatsApp</p>
+</header><div class="container">
+  <div class="magazine"><h2>🌾 Staples</h2>
+<div class="grid">
+  <div class="item"><label><input type="checkbox" value="Rice"> Rice</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Atta"> Atta</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Sugar"> Sugar</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Salt"> Salt</label> Qty <input class="qty" type="number"></div>
+</div>
+
+<h2>🛢 Cooking Essentials</h2>
+<div class="grid">
+  <div class="item"><label><input type="checkbox" value="Mustard Oil"> Mustard Oil</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Refined Oil"> Refined Oil</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Dal"> Dal</label> Qty <input class="qty" type="number"></div>
+</div>
+
+<h2>🍪 FMCG & Snacks</h2>
+<div class="grid">
+  <div class="item"><label><input type="checkbox" value="Biscuits"> Biscuits</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Tea"> Tea</label> Qty <input class="qty" type="number"></div>
+  <div class="item"><label><input type="checkbox" value="Namkeen"> Namkeen</label> Qty <input class="qty" type="number"></div>
+</div>
+
+<button class="btn" onclick="sendOrder()">📲 Send Order to WhatsApp</button>
+
+  </div>
+</div><footer>
+  <p>Local Grocery Supply | Howrah</p>
+</footer><script>
+function sendOrder(){
+  let items = document.querySelectorAll('.item');
+  let order = 'Grocery Order:%0A';
+  items.forEach(i=>{
+    let cb = i.querySelector('input[type=checkbox]');
+    let qty = i.querySelector('input[type=number]').value;
+    if(cb.checked && qty){ order += cb.value + ' - ' + qty + '%0A'; }
+  });
+  if(order === 'Grocery Order:%0A'){ alert('Please select items'); return; }
+  let phone = '998981174948'; // replace with your number
+  window.open(`https://wa.me/${phone}?text=${order}`, '_blank');
+}
+</script></body>
+</html>
